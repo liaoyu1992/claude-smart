@@ -519,8 +519,11 @@ def _maybe_recover_analysis(base: Path):
         # Latest session differs from the last analyzed one AND has enough
         # observations -> the previous session likely ended without a clean Stop.
         if latest and latest != analyzed and session_counts.get(latest, 0) >= 10:
+            # Resolve the analysis script relative to this file (memory/ → bin/),
+            # not relative to base — base may be .qoder while the scripts live in .claude/bin/
+            _recover_script = Path(__file__).resolve().parents[1] / "bin" / "auto-analyze-instincts.py"
             subprocess.run(
-                ["python3", str(base / "bin" / "auto-analyze-instincts.py"), str(base)],
+                ["python3", str(_recover_script), str(base)],
                 timeout=120,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
