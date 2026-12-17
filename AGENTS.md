@@ -10,6 +10,14 @@ Pipeline: Observe (hooks → observe.py) → Distill (auto-analyze + extract_mem
 
 Full architecture and setup: @README.md
 
+## Shared Learning (Agent-Agnostic)
+
+- At the start of a task, read `docs/learning/LEARNING.md`; open only the entries whose trigger conditions match the task.
+- Apply each lesson within its stated scope. Current user instructions and project-specific requirements take precedence.
+- `docs/learning/` is the canonical source for reusable, privacy-sanitized lessons. Keep Claude Code-specific behavior and injection rules under `.claude/`; do not duplicate the same lesson body in both places.
+- Before adding a lesson, search the index and existing entries for duplicates. Record the trigger, cause, action, verification, evidence scope, and limitations; distinguish proposals from implemented or verified results.
+- Never include credentials, private configuration values, local paths, device identifiers, or project-business details in shared lessons. Automated systems may propose candidates, but a person reviews them before publication or commit.
+
 ## Language & Runtime
 
 - Python 3.12+ scripts + bash hooks. No manifest file (no package.json, requirements.txt, pyproject.toml).
@@ -51,4 +59,4 @@ CI (`.github/workflows/ci.yml`) runs these checks. Run `/verify` locally before 
 ## Windows Gotchas
 
 - `python3` redirects to the Microsoft Store stub — prefer `python` on Windows.
-- GitHub access requires proxy `127.0.0.1:52345` from this machine.
+- If GitHub access requires a machine-local proxy, obtain its endpoint from local configuration or environment variables; do not hard-code or commit proxy hosts or ports.
