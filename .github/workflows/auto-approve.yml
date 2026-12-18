@@ -1,7 +1,7 @@
 name: Auto-approve & merge admin PRs
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, ready_for_review, reopened]
 
 jobs:
